@@ -1,5 +1,7 @@
 # Smart Irrigation — ESP32 + GSM
 
+[![Host tests](https://github.com/aigichana/smart-irrigation/actions/workflows/host-tests.yml/badge.svg)](https://github.com/aigichana/smart-irrigation/actions/workflows/host-tests.yml)
+
 Waters crops automatically based on soil moisture, rain and time of day,
 and lets the farmer check and control it by SMS. It's built for rural Kenya,
 where SMS reaches more people than the internet does and a basic phone is enough.

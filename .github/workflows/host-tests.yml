@@ -1,0 +1,22 @@
+name: Host tests
+
+# Builds the hardware-independent code with warnings as errors and runs the
+# Unity test suites on every push and pull request. No ESP32 needed.
+on:
+  push:
+  pull_request:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S host_tests -B build/host -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Build (strict warnings, -Werror)
+        run: cmake --build build/host --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build/host --output-on-failure
